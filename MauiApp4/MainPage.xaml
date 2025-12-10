@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp4.MainPage"
+             BackgroundColor="{AppThemeBinding Light={StaticResource NPrimaryLight}, Dark={StaticResource NPrimaryDark}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,50" Spacing="30" VerticalOptions="Center">
+
+            <Image Source="dotnet_bot.png"
+                   HeightRequest="200"
+                   HorizontalOptions="Center"
+                   Aspect="AspectFit"/>
+
+            <Label Text="Контактная книга"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+
+            <Label Text="Редактирование контактов через модальное окно"
+                   FontSize="18"
+                   HorizontalOptions="Center"
+                   TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}"
+                   Margin="0,0,0,40"/>
+
+            <Button Text="Открыть контакты"
+                    FontSize="20"
+                    HeightRequest="60"
+                    CornerRadius="30"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="White"
+                    HorizontalOptions="Fill"
+                    Command="{Binding OpenContactsCommand}"/>
+
+            <Label Text=".NET MAUI + MVVM + CommunityToolkit"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   Margin="0,50,0,0"
+                   TextColor="{AppThemeBinding Light=Gray, Dark=LightGray}"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

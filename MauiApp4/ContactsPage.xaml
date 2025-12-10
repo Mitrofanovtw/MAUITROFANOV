@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp4.ContactsPage"
+             xmlns:vm="clr-namespace:MauiApp4.ViewModel"
+             Title="Контакты">
+
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Margin="20" Spacing="20">
+                <Label Text="СПИСОК КОНТАКТОВ"
+                       FontFamily="Vokiar"
+                       FontSize="32"
+                       HorizontalOptions="Center"/>
+
+                <RefreshView Command="{Binding LoadContactsCommand}" 
+             IsRefreshing="{Binding IsBusy}"
+             Margin="0,10,0,0">
+
+                    <CollectionView ItemsSource="{Binding Contacts}"
+                    ItemTemplate="{StaticResource ContactItem}"
+                    EmptyView="{StaticResource EmptyContact}">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+                        </CollectionView.ItemsLayout>
+                    </CollectionView>
+                </RefreshView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border IsVisible="{Binding IsModalVisible}"
+                BackgroundColor="#AA000000"
+                HorizontalOptions="Fill" VerticalOptions="Fill">
+
+            <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#222222}"
+                   CornerRadius="16"
+                   Padding="25"
+                   HasShadow="True"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   MinimumWidthRequest="320">
+
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Редактировать контакт"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Имя" FontSize="Small"/>
+                        <Entry Text="{Binding EditingContact.FirstName}" Placeholder="Имя"/>
+                        <Label Text="{Binding Errors[FirstName]}" TextColor="Red" FontSize="12"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Фамилия" FontSize="Small"/>
+                        <Entry Text="{Binding EditingContact.LastName}" Placeholder="Фамилия"/>
+                        <Label Text="{Binding Errors[LastName]}" TextColor="Red" FontSize="12"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Телефон" FontSize="Small"/>
+                        <Entry Text="{Binding EditingContact.Phone}" Keyboard="Telephone"/>
+                        <Label Text="{Binding Errors[Phone]}" TextColor="Red" FontSize="12"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Email" FontSize="Small"/>
+                        <Entry Text="{Binding EditingContact.Email}" Keyboard="Email"/>
+                        <Label Text="{Binding Errors[Email]}" TextColor="Red" FontSize="12"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Адрес" FontSize="Small"/>
+                        <Entry Text="{Binding EditingContact.Address}"/>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                        <Button Text="Отмена"
+                                Command="{Binding CloseModalCommand}"
+                                BackgroundColor="#888"/>
+                        <Button Text="Сохранить"
+                                Command="{Binding SaveContactCommand}"
+                                BackgroundColor="#0066FF"
+                                TextColor="White"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+        </Border>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <DataTemplate x:Key="ContactItem">
+        <Frame Background="{StaticResource NSecondary}"
+               CornerRadius="12"
+               Padding="0"
+               Margin="10,5"
+               HasShadow="True">
+
+            <Grid ColumnDefinitions="Auto,*,Auto" Padding="15,10">
+
+                <Image Source="user.png"
+                       HeightRequest="70"
+                       WidthRequest="70"
+                       Aspect="AspectFill">
+                    <Image.Clip>
+                        <EllipseGeometry Center="35,35" RadiusX="35" RadiusY="35"/>
+                    </Image.Clip>
+                </Image>
+
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="4">
+                    <Label Text="{Binding FullName}"
+                           FontAttributes="Bold"
+                           FontSize="Medium"/>
+                    <Label Text="{Binding Phone}"/>
+                    <Label Text="{Binding Email}"
+                           FontSize="Small"
+                           TextColor="Gray"/>
+                    <Label Text="{Binding Address}"
+                           FontSize="Micro"
+                           TextColor="Gray"/>
+                </VerticalStackLayout>
+                <ImageButton Grid.Column="2"
+                             Source="pencil.png"
+                             WidthRequest="40"
+                             HeightRequest="40"
+                             BackgroundColor="Transparent"
+                             Command="{Binding Source={RelativeSource AncestorType={x:Type CollectionView}}, 
+                                              Path=BindingContext.OpenEditModalCommand}"
+                             CommandParameter="{Binding .}"/>
+            </Grid>
+        </Frame>
+    </DataTemplate>
+
+    <DataTemplate x:Key="EmptyContact">
+        <Frame Background="{StaticResource NSecondary}" Margin="20" Padding="40">
+            <VerticalStackLayout HorizontalOptions="Center" Spacing="20">
+                <Label Text="Список пуст" FontSize="Large"/>
+                <Button Text="Обновить" Command="{Binding LoadContactsCommand}"/>
+            </VerticalStackLayout>
+        </Frame>
+    </DataTemplate>
+
+</ResourceDictionary>
